@@ -14,15 +14,27 @@ type CartContextValue = {
   removeItem: (productId: number) => void;
 }
   
-const CartContext = createContext<null>(null)
+const CartContext = createContext<CartContextValue | null>(null)
 
 
 export const CartProvider = ({ children }: PropsWithChildren) => {
   
-  const [items, setItems]= useState([])
+  const [items, setItems]= useState<Item[]>([{}])
+
+  const addItem= (product: Product)=> {
+
+  }
+  const removeItem=(productId:number)=> {
+
+  }
+  
 
 
-  return <CartContext.Provider value={items, totalItems, totalPrice, addItem, removeItem}>{children}</CartContext.Provider>
+const totalItems= items.reduce((count, item)=>
+count+ item.quantity, 0)
+
+const totalPrice= items.reduce((count, item)=> count+ item.quantity* item.price, 0)
+  return <CartContext.Provider value={{items}}>{children}</CartContext.Provider>
 }
 
 export const useCart = () => {
@@ -31,5 +43,7 @@ export const useCart = () => {
   if (!context) {
     throw new Error ("useCart must be used inside CartProvider")
   }
+
+  return context
 }
  

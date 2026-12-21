@@ -6,11 +6,14 @@ import {CartProvider} from "@/app/Provider/CartProvider"
 export default function Home() {
   return (
     <CartProvider>
-    <Shop></Shop>
-    <div className="mt-5">
-    <Cart></Cart>
-    </div>
+      <div>
+            <Shop></Shop>
+        <div className="mt-5">
+            <Cart></Cart>
+        </div>
 
+      </div>
+   
     </CartProvider>
   )
 }

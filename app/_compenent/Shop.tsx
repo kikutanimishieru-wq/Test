@@ -1,8 +1,11 @@
+"use client"
 import React from 'react'
+import { useCart } from '../Provider/CartProvider'
 
 export const Shop = () => {
 
-    const { }= useCart()
+    const { items } = useCart() as { items: unknown }
+    console.log(items)
 
   return (
       <div>
